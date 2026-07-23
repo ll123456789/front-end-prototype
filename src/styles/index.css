@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  height: 100%;
+}
+
+:root {
+  /* Element Plus 全局字号（参考领星紧凑风格） */
+  --el-font-size-base: 13px;
+  --el-font-size-small: 12px;
+}
+
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  background-color: #f0f2f5;
+  color: #1f2937;
+  font-size: 13px;
+}
+
+/* Element Plus 细节微调：紧凑、B 端风格（字号参考领星） */
+.el-table {
+  --el-table-header-bg-color: #fafafa;
+  --el-table-header-text-color: #6b7280;
+  --el-table-border-color: #f0f0f0;
+  font-size: 12px;
+}
+.el-table .el-table__cell {
+  padding: 8px 0;
+}
+.el-table .cell {
+  line-height: 20px;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.el-table__footer-wrapper tbody td.el-table__cell {
+  font-size: 12px;
+  font-weight: 600;
+  background: #fafafa;
+}
+.el-pagination {
+  --el-pagination-font-size: 12px;
+}
+.el-button {
+  font-size: 13px;
+  border-radius: 4px;
+}
+.el-button--primary {
+  --el-button-bg-color: #2563eb;
+  --el-button-border-color: #2563eb;
+  --el-button-hover-bg-color: #1d4ed8;
+  --el-button-hover-border-color: #1d4ed8;
+}
+.el-form-item__label {
+  font-size: 13px;
+}
+.el-input,
+.el-select,
+.el-input__inner {
+  font-size: 13px;
+}
+.el-input__wrapper {
+  border-radius: 4px;
+}
+.el-select__placeholder,
+.el-select__selected-item {
+  font-size: 13px;
+}
+.el-menu-item,
+.el-sub-menu__title {
+  font-size: 13px;
+}
+.el-dropdown-menu__item {
+  font-size: 13px;
+}
+.el-breadcrumb {
+  font-size: 13px;
+}
+.el-checkbox__label {
+  font-size: 13px;
+}
+.el-date-editor .el-range-input {
+  font-size: 13px;
+}
+.el-dialog__header {
+  border-bottom: 1px solid #f3f4f6;
+  margin-right: 0;
+}
+.el-drawer__header {
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 0;
+  padding-bottom: 16px;
+  color: #111827;
+  font-weight: 600;
+}
+
+/* 表单分组标题 */
+.form-group-title {
+  @apply text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-3 mt-1;
+}
+
+/* 详情卡片 */
+.detail-card {
+  @apply bg-gray-50/50 rounded-lg p-4 mb-4;
+}
+
+/* 操作列按钮 */
+.op-btn {
+  @apply text-xs px-2 py-1 rounded transition-colors cursor-pointer text-blue-600 hover:bg-blue-50;
+}
+.op-btn-danger {
+  @apply text-xs px-2 py-1 rounded transition-colors cursor-pointer text-red-500 hover:bg-red-50;
+}
+.op-btn-gray {
+  @apply text-xs px-2 py-1 rounded transition-colors cursor-pointer text-gray-500 hover:bg-gray-100;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
