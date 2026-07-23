@@ -253,9 +253,15 @@ import {
   Upload,
 } from '@element-plus/icons-vue'
 import { ElMessage, type FormInstance, type UploadUserFile } from 'element-plus'
-import { productApi } from '@/mock'
+import { productApi, purchaseRequisitionApi } from '@/mock'
 import { purchaseRequisitions, products, suppliers } from '@/mock/data'
-import type { Product, PurchaseRequisition, PurchaseRequisitionItem, PurchaseRequisitionStatus } from '@/types'
+import type {
+  Product,
+  PurchaseRequisition,
+  PurchaseRequisitionAttachment,
+  PurchaseRequisitionItem,
+  PurchaseRequisitionStatus,
+} from '@/types'
 import { ensureTab, removeTab } from '@/layout/tabs'
 
 const route = useRoute()
@@ -477,13 +483,13 @@ async function loadDefaults() {
       form.applyReason = found.applyReason
       form.docOwner = found.docOwner
       form.remark = found.remark ?? ''
-      attachments.value = (found.attachments ?? []).map((a, idx) => ({
+      attachments.value = (found.attachments ?? []).map((a: PurchaseRequisitionAttachment, idx: number) => ({
         name: a.name,
         url: '',
         status: 'success' as const,
         uid: idx,
       }))
-      items.value = (found.items ?? []).map((it) => ({
+      items.value = (found.items ?? []).map((it: PurchaseRequisitionItem) => ({
         ...it,
         rowKey: nextRowKey(),
       }))

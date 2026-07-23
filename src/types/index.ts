@@ -886,4 +886,6 @@ export interface PurchaseRequisition extends BaseEntity {
   logs: PurchaseRequisitionLog[]
   /** 创建人 */
   createdBy: string
+  /** 关联采购单号 */
+  relatedPoNo?: string
 }

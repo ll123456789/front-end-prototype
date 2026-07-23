@@ -77,7 +77,7 @@ export interface CrudPageConfig {
   keywordOptions?: OptionItem[]
   /** 关键词输入框前置字段名（未配置 keywordOptions 时显示的静态标签），默认「关键词」 */
   keywordLabel?: string
-  keywordPlaceholder: string
+  keywordPlaceholder?: string
   filters?: FilterDef[]
   columns: CrudColumn[]
   formGroups: FormGroup[]

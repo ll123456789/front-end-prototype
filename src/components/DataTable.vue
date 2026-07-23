@@ -26,7 +26,7 @@
           <slot :name="col.slot" :row="scope.row" :index="scope.$index" />
         </template>
         <template v-else-if="col.formatter" #default="scope">
-          {{ col.formatter(scope.row) }}
+          {{ col.formatter!(scope.row) }}
         </template>
       </el-table-column>
 

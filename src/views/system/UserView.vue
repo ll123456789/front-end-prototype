@@ -396,6 +396,7 @@ const formModel = reactive({
   dataPermGroup: '',
   position: '',
   supervisor: '',
+  thirdPartyAuth: [] as User['thirdPartyAuth'],
   status: 'enabled' as 'enabled' | 'disabled',
 })
 
@@ -421,6 +422,7 @@ function resetForm() {
     dataPermGroup: '',
     position: '',
     supervisor: '',
+    thirdPartyAuth: [],
     status: 'enabled',
   })
 }

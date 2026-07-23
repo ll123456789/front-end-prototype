@@ -203,7 +203,7 @@
             <div class="flex items-center justify-center gap-2">
               <Sparkline
                 :uid="row.id"
-                :points="row.trend.map((p) => p.value)"
+                :points="trendValues(row)"
                 :width="160"
                 :height="44"
               />
@@ -272,6 +272,7 @@ import type {
   CostDimension,
   CostMetric,
   PurchaseCostDashboardRow,
+  PurchaseCostTrendPoint,
 } from '@/types'
 
 const query = reactive<{
@@ -301,6 +302,10 @@ const categoryOptions = purchaseCostDashboardApi.categories()
 const brandOptions = purchaseCostDashboardApi.brands()
 
 const allRows = ref<PurchaseCostDashboardRow[]>([])
+
+function trendValues(row: PurchaseCostDashboardRow): number[] {
+  return row.trend.map((p: PurchaseCostTrendPoint) => p.value)
+}
 
 function reload() {
   allRows.value = purchaseCostDashboardApi.list({

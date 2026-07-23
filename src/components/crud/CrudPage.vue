@@ -6,7 +6,7 @@
         <el-input
           v-if="!config.hideKeyword"
           v-model="query.keyword"
-          :placeholder="config.keywordPlaceholder"
+          :placeholder="config.keywordPlaceholder ?? '搜索'"
           clearable
           class="!w-80 keyword-input"
           @keyup.enter="handleSearch"
@@ -350,8 +350,9 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'create'): void
-  (e: 'edit', row: BaseEntity): void
-  (e: 'detail', row: BaseEntity): void
+  (e: 'edit', row: any): void
+  (e: 'detail', row: any): void
+  (e: 'selection-change', rows: BaseEntity[]): void
 }>()
 
 const route = useRoute()
